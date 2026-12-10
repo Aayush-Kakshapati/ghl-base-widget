@@ -1,0 +1,17 @@
+boto3==1.40.55
+botocore==1.40.55
+Django==5.2.17
+celery==5.4.0
+redis==6.4.0
+watchfiles==1.0.4
+djangorestframework==3.18.0
+drf_yasg==1.21.15
+pycryptodome==3.20.0
+python-decouple==3.8
+stripe==13.1.1
+python-dotenv==1.2.3
+psycopg==3.2.3
+python-log-viewer[django]==1.1.1
+django-cors-headers==4.9.0
+tinycss2==1.4.0
+gunicorn==23.0.0

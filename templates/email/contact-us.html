@@ -1,0 +1,222 @@
+{% load custom_filters %}
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Contact Us Submission</title>
+  </head>
+
+  <body style="font-family: Arial, sans-serif">
+    <div
+      style="
+        max-width: 750px;
+        margin: 0 auto;
+        border: 1px solid lightgrey;
+        padding: 8px;
+      "
+    >
+      <table
+        width="100%"
+        border="0"
+        cellpadding="0"
+        cellspacing="0"
+        style="background-color: #f4f4f4; padding: 20px"
+      >
+        <tr>
+          <td align="center">
+            <table
+              width="600"
+              border="0"
+              cellpadding="0"
+              cellspacing="0"
+              style="
+                background-color: #ffffff;
+                border-radius: 8px;
+                overflow: hidden;
+              "
+            >
+              <!-- Header with Logo -->
+              <tr>
+                <td
+                  align="center"
+                  style="background-color: #f4f4f4; padding: 20px"
+                >
+                  <img
+                    src="https://ghl-apps.s3.ca-central-1.amazonaws.com/google-reviews/logo.png"
+                    alt="Company Logo"
+                    style="
+                      display: block;
+                      width: clamp(175px, 100%, 350px);
+                      height: auto;
+                    "
+                  />
+                </td>
+              </tr>
+
+              <!-- Contact Form Submission Header -->
+              <tr>
+                <td style="padding: 30px">
+                  <h1
+                    style="font-size: 24px; color: #333333; text-align: center"
+                  >
+                    New Contact Form Submission
+                  </h1>
+                  <p
+                    style="
+                      font-size: 16px;
+                      color: #555555;
+                      line-height: 1.6;
+                      text-align: center;
+                    "
+                  >
+                    You have received a new contact form submission from
+                    <strong>{{location_name}}</strong>.
+                  </p>
+                </td>
+              </tr>
+
+              <!-- Contact Details -->
+              <tr>
+                <td style="padding: 0 30px 30px 30px">
+                  <div
+                    style="
+                      background-color: #f8f9fa;
+                      border-radius: 8px;
+                      padding: 20px;
+                      margin: 20px 0;
+                    "
+                  >
+                    <h2
+                      style="
+                        font-size: 18px;
+                        color: #333333;
+                        margin-bottom: 15px;
+                      "
+                    >
+                      Contact Information
+                    </h2>
+
+                    <table width="100%" cellpadding="5" cellspacing="0">
+                      <tr>
+                        <td
+                          style="
+                            font-weight: bold;
+                            color: #555555;
+                            width: 120px;
+                          "
+                        >
+                          Name:
+                        </td>
+                        <td style="color: #333333">{{name}}</td>
+                      </tr>
+                      <tr>
+                        <td style="font-weight: bold; color: #555555">
+                          Email:
+                        </td>
+                        <td style="color: #333333">
+                          <a
+                            href="mailto:{{email}}"
+                            style="color: #0073e6; text-decoration: none"
+                            >{{email}}</a
+                          >
+                        </td>
+                      </tr>
+                      {% if phone %}
+                      <tr>
+                        <td style="font-weight: bold; color: #555555">
+                          Phone:
+                        </td>
+                        <td style="color: #333333">{{phone}}</td>
+                      </tr>
+                      {% endif %}
+                      <tr>
+                        <td style="font-weight: bold; color: #555555">
+                          Location:
+                        </td>
+                        <td style="color: #333333">{{location_name}}</td>
+                      </tr>
+                      {% if type %}
+                      <tr>
+                        <td style="font-weight: bold; color: #555555">
+                          Type:
+                        </td>
+                        <td style="color: #333333">{{ type|title }}</td>
+                      </tr>
+                      {% endif %}
+                    </table>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Message Content -->
+              <tr>
+                <td style="padding: 0 30px 30px 30px">
+                  <div
+                    style="
+                      background-color: #ffffff;
+                      border: 1px solid #e9ecef;
+                      border-radius: 8px;
+                      padding: 20px;
+                    "
+                  >
+                    <h2
+                      style="
+                        font-size: 18px;
+                        color: #333333;
+                        margin-bottom: 15px;
+                      "
+                    >
+                      Message
+                    </h2>
+                    <div
+                      style="
+                        background-color: #f8f9fa;
+                        padding: 15px;
+                        border-radius: 5px;
+                        border-left: 4px solid #0073e6;
+                      "
+                    >
+                      <p
+                        style="
+                          font-size: 16px;
+                          color: #333333;
+                          line-height: 1.6;
+                          margin: 0;
+                          white-space: pre-wrap;
+                        "
+                      >{{message}}</p>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+              <!-- Footer -->
+              <tr>
+                <td
+                  align="center"
+                  style="background-color: #f4f4f4; padding: 20px"
+                >
+                  <p
+                    style="font-size: 14px; color: #999999; text-align: center"
+                  >
+                    This email was sent because someone submitted a contact form
+                    through {{app_name}} at {{location_name}}.
+                  </p>
+                  <p
+                    style="
+                      font-size: 12px;
+                      color: #999999;
+                      text-align: center;
+                      margin-top: 10px;
+                    "
+                  >
+                    © {% now "Y" %} {{app_name}}. All rights reserved.
+                  </p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,111 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ APP_NAME }}</title>
+
+    <!-- Material-inspired typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            font-family: 'Roboto', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--md-sys-color-on-background, #111827);
+            background-color: var(--md-sys-color-background, #f3f4f6);
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: inherit;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 1.5rem 3rem;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .welcome {
+            max-width: 640px;
+            width: 100%;
+        }
+
+        .welcome-title {
+            margin: 0 0 0.75rem;
+            font-size: 1.875rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+        }
+
+        .welcome-subtitle {
+            margin: 0;
+            color: rgba(15, 23, 42, 0.7);
+            font-size: 0.95rem;
+        }
+
+        .welcome-card {
+            margin: 0 auto;
+            padding: 2.25rem 2.5rem;
+            border-radius: 24px;
+            background-color: #ffffff;
+            box-shadow:
+                0 18px 45px rgba(15, 23, 42, 0.14),
+                0 0 0 1px rgba(15, 23, 42, 0.04);
+            box-sizing: border-box;
+        }
+
+        .app-bar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            height: 56px;
+            padding: 0 1.5rem;
+            display: flex;
+            align-items: center;
+            background-color: #ffffff;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+            border-bottom: 1px solid rgba(15, 23, 42, 0.04);
+            box-sizing: border-box;
+        }
+
+        .app-bar__title {
+            font-size: 1rem;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: rgba(15, 23, 42, 0.82);
+        }
+
+        @media (max-width: 480px) {
+            .welcome-card {
+                padding: 1.75rem 1.5rem;
+                border-radius: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="app-bar">
+        <div class="app-bar__title">{{ APP_NAME }}</div>
+    </header>
+    <main>
+        <section class="welcome" aria-label="Welcome to {{ APP_NAME }}">
+            <div class="welcome-card">
+                <h1 class="welcome-title">Welcome to {{ APP_NAME }}</h1>
+                <p class="welcome-subtitle">
+                    One stop solution for your QR code needs.
+                </p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

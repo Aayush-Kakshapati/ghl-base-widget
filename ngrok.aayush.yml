@@ -1,0 +1,12 @@
+version: "3"
+agent:
+  authtoken: 3IDz7g4zNfncIHstzEYhEPSymL2_2khWQ2gMQ9LfohHWj5yKa
+tunnels:
+  # Single reserved domain -> Vite dev server (5173).
+  # Vite reverse-proxies all Django routes to localhost:8000 (see vite.config.js),
+  # so the whole app is served from one HTTPS origin. Keeps HMR + avoids the
+  # Private Network Access (loopback) block and the free-plan domain collision.
+  app:
+    proto: http
+    addr: 5173
+    domain: nutmeg-fidgeting-spindle.ngrok-free.dev

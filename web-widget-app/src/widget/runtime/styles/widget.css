@@ -1,0 +1,20 @@
+.ghl-rw-root {
+  --ghl-rw-padding: 16px;
+}
+
+.preview {
+  height: 600px;
+}
+
+.ghl-rw-floating {
+  position: fixed;
+}
+
+.ghl-rw-badge {
+  position: fixed;
+}
+
+.ghl-rw-root .ghl-rw-card-widget {
+  position: fixed;
+  width: min(288px, calc(100vw - 24px));
+}

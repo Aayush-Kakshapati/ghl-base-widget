@@ -1,0 +1,99 @@
+@import "../../../../web-widget-app/src/widget/runtime/styles/shared.css";
+
+/* =========================================================
+   REACT WIDGET PREVIEW CONTAINER
+   ========================================================= */
+
+.ghl-rw-react-preview {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+  box-sizing: border-box;
+}
+
+.ghl-rw-react-preview *,
+.ghl-rw-react-preview *::before,
+.ghl-rw-react-preview *::after {
+  box-sizing: border-box;
+}
+
+.ghl-rw-react-preview-scale {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 181.82%;
+  min-height: 181.82%;
+  transform: scale(0.55);
+  transform-origin: top left;
+}
+
+.ghl-rw-react-preview-scale > .ghl-rw-root {
+  position: relative;
+  width: 100%;
+  min-height: 100%;
+}
+
+/* =========================================================
+   OVERLAY PREVIEW STAGE
+   ========================================================= */
+
+.ghl-rw-preview-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Let the stage (not the root/content boxes) be the containing block */
+.ghl-rw-root[data-react-preview][data-display-type="floating"] {
+  position: static;
+  padding: 0;
+}
+
+.ghl-rw-root[data-react-preview][data-display-type="summary"] {
+  position: static;
+  padding: 0;
+}
+
+.ghl-rw-preview-stage .ghl-rw-content-wrap,
+.ghl-rw-preview-stage .ghl-rw-content {
+  position: static;
+  height: auto;
+  overflow: visible;
+}
+
+/* FLOATING / BADGE / CARD / PANEL */
+
+.ghl-rw-preview-stage .ghl-rw-floating {
+  position: absolute;
+  z-index: 20;
+  max-width: calc(100% - 24px);
+}
+
+.ghl-rw-preview-stage .ghl-rw-floating-panel {
+  z-index: 30;
+  max-width: max(250, calc(100% + 24px));
+}
+
+/* Pop-up panel: hidden until opened */
+.ghl-rw-preview-stage .ghl-rw-floating-panel:not(.is-open) {
+  display: none;
+}
+
+/* SLIDE-IN: confined to the preview stage */
+
+.ghl-rw-preview-stage .ghl-rw-slide-overlay,
+.ghl-rw-preview-stage .ghl-rw-slide-panel {
+  position: absolute;
+}
+
+.ghl-rw-preview-stage .ghl-rw-slide-overlay {
+  z-index: 40;
+}
+
+.ghl-rw-preview-stage .ghl-rw-slide-panel {
+  max-width: 100%;
+}

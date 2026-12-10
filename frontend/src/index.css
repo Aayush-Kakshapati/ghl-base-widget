@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Test to ensure Tailwind is working */
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+/* PrimeReact DataTable checkbox selection styles (optimized + nested) */
+.p-datatable {
+  > .p-datatable-wrapper {
+    overflow: hidden !important;
+  }
+
+  .p-checkbox {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Base box: visible border, size and transitions */
+  .p-checkbox-box {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 2px solid #94a3b8;
+    /* slate-400 */
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+      border-color 0.15s ease-in-out,
+      background-color 0.15s ease-in-out,
+      box-shadow 0.15s ease-in-out;
+
+    /* Hover (both header and body checkboxes) */
+    &:hover {
+      border-color: #0ea5e9;
+      /* sky-500 */
+      box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.25);
+    }
+
+    /* Keyboard focus */
+    &.p-focus {
+      box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.4);
+    }
+
+    .p-checkbox-icon {
+      /* Unchecked: no symbol */
+      &::before {
+        content: "";
+      }
+    }
+
+    /* Checked: show a clear check mark without needing primeicons */
+    &.p-highlight .p-checkbox-icon::before {
+      content: "✓";
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1;
+    }
+  }
+
+  /* Checked state (support highlight on wrapper as well) */
+  .p-checkbox-box.p-highlight,
+  .p-checkbox.p-highlight .p-checkbox-box {
+    border-color: #0ea5e9;
+    background-color: #0ea5e9;
+    box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.2);
+  }
+
+  .p-checkbox.p-highlight .p-checkbox-box .p-checkbox-icon::before {
+    content: "✓";
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+  }
+}
+
+.qr-code-container {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+
+  .scan-line {
+    position: absolute;
+    z-index: 20;
+    top: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    height: 10px;
+    background: #ff0000;
+    border-radius: 10px;
+    animation: scan 2s linear infinite;
+  }
+}
+
+@keyframes scan {
+  0% {
+    top: 5%;
+  }
+  50% {
+    top: 90%;
+  }
+  100% {
+    top: 5%;
+  }
+}
+
+

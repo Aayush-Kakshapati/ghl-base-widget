@@ -1,0 +1,1 @@
+import{r as e,t as s,j as r}from"./vendor-uJZLRa6L.js";function t({children:t,className:a="",title:d="",...o}){const m=e.useMemo(()=>s("bg-white border border-gray-200 rounded-lg p-4 shadow-sm",a),[a]);return r.jsxs("div",{className:m,...o,children:[d&&r.jsx("h1",{className:"text-md font-medium text-gray-900 mb-4",children:d}),t]})}export{t as C};

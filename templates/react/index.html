@@ -1,0 +1,47 @@
+{% load static %} 
+{% load vite_tags %}
+<!DOCTYPE html>
+<html lang="en">
+  <!-- 
+  For this base.html to work in dev and in production,
+  you'll need to set a couple of keys inside your settings.py.
+  Another file in this gist shows which ones you'll really need.
+-->
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QodeVault QR Code Generator</title>
+
+    {% if DEBUG %}
+    {% vite_dev_server_url as vite_url %}
+    <script type="module" src="{{ vite_url }}/@vite/client"></script>
+
+    <!-- If you're using vite with React, this next script will be needed for HMR -->
+    <script type="module">
+      import RefreshRuntime from "{{ vite_url }}/@react-refresh";
+      if (RefreshRuntime) {
+        RefreshRuntime.injectIntoGlobalHook(window);
+        window.$RefreshReg$ = () => {};
+        window.$RefreshSig$ = () => (type) => type;
+        window.__vite_plugin_react_preamble_installed__ = true;
+      }
+    </script>
+    {% endif %}
+
+    <!-- PRODUCTION ONLY -->
+    {% if not DEBUG %}
+    {% endif %}
+    
+  </head>
+
+  <body>
+    
+    <div id="root"></div>
+
+    {% if  DEBUG %}
+    <!-- This url will be different for each type of app. Point it to your main js file. -->
+    <script type="module" src="{% vite_dev_server_url %}/main.jsx"></script>
+    {% else %} {% render_vite_bundle %} {% endif %}
+  </body>
+</html>
